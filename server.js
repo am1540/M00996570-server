@@ -47,7 +47,6 @@ app.get("/lessons", async function(request, response) {
     }
 });
 
-// Bonus Task 8.4: only lessons with at least 1 space available
 app.get("/altlessons", async function(request, response) {
     try {
         let collection = db.collection("lessons");
@@ -58,7 +57,6 @@ app.get("/altlessons", async function(request, response) {
     }
 });
 
-// Challenge 1: search lessons on the back-end across fields
 app.get("/search", async function(request, response) {
     try {
         let searchText = "";
@@ -94,7 +92,6 @@ app.get("/search", async function(request, response) {
     }
 });
 
-// Challenge 2: get teachers list
 app.get("/teachers", async function(request, response) {
     try {
         let teachersCollection = db.collection("teachers");
@@ -105,7 +102,6 @@ app.get("/teachers", async function(request, response) {
     }
 });
 
-// Challenge 2: get lessons taught by a chosen teacher
 app.get("/lessons/teacher/:teacherName", async function(request, response) {
     try {
         let chosenTeacher = request.params.teacherName;
@@ -125,7 +121,6 @@ app.get("/lessons/teacher/:teacherName", async function(request, response) {
     }
 });
 
-// Challenge 3: enrolment count for a given lesson id
 app.get("/enrolment/:lessonid", async function(request, response) {
     try {
         let lessonId = Number(request.params.lessonid);
@@ -163,7 +158,6 @@ app.post("/orders", async function(request, response) {
     }
 });
 
-// Bonus Task 8.5: insert order only if phone number is not already in orders
 app.post("/altorders", async function(request, response) {
     try {
         var body = request.body;
