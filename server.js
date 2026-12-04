@@ -108,7 +108,7 @@ app.get("/teachers", async function(request, response) {
 // Challenge 2: get lessons taught by a chosen teacher
 app.get("/lessons/teacher/:teacherName", async function(request, response) {
     try {
-        let chosenTeacher = decodeURIComponent(request.params.teacherName);
+        let chosenTeacher = request.params.teacherName;
         let lessonsCollection = db.collection("lessons");
         let allLessons = await lessonsCollection.find({}).toArray();
 
